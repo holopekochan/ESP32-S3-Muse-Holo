@@ -1,0 +1,63 @@
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# GOOUUU ESP32-S3-CAM V1.5 N16R8 on the V2 carrier with the ST7789 LCD.
+# Load after sdkconfig.defaults and devices/sdkconfig.muse.
+# Board wiring: GOOUUU V2 carrier schematic and ESP32-S3-TEST commit f5011e9
+# (examples/wifi_camera/main/Kconfig.projbuild and lcd_mirror.c).
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_MUSE_DEVICE_MODEL_ID="muse-gadget-goouuu-s3-cam-v15"
+CONFIG_MUSE_DEVICE_MODEL_NAME="GOOUUU ESP32-S3-CAM V1.5"
+CONFIG_MUSE_DEVICE_GUIDE="devices/guides/goouuu-s3-cam-v15.md"
+CONFIG_MUSE_BOARD_GOOUUU_S3_CAM_V15=y
+CONFIG_HOMEHUB_BUTTON_GPIO=0
+CONFIG_MUSE_REALTIME_VOICE=y
+CONFIG_MUSE_GOOUUU_CAMERA=y
+# Keep the interface live while using the GOOUUU speech limiter.
+# CONFIG_MUSE_GOOUUU_PAUSE_LCD_DURING_AUDIO is not set
+CONFIG_HOMEHUB_WIFI_MIN_MODEM=y
+
+# Native USB GPIO19/20 are the display clock and data. The CH340 bridges UART0.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_40M=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+
+# Keep UI, Wi-Fi and voice buffers in the 8 MB octal PSRAM where possible.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_FETCH_INSTRUCTIONS=y
+CONFIG_SPIRAM_RODATA=y
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM=y
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
+# CONFIG_SPIRAM_IGNORE_NOTFOUND is not set
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_EXTERNAL=y
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM=8
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
+
+# Match the Wi-Fi TX power cap used by the tested GOOUUU camera profile.
+CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10
+# CONFIG_CAMERA_PSRAM_DMA is not set
+CONFIG_CAMERA_CORE1=y
+CONFIG_CAMERA_DMA_BUFFER_SIZE_MAX=16384
+

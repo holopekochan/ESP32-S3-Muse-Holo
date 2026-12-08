@@ -1,6 +1,6 @@
-# ESP32-S3-Muse (GOOUUU ESP32-S3-CAM V1.5)
+# ESP32-S3-Muse-Holo (GOOUUU ESP32-S3-CAM V1.5)
 
-Muse voice gadget firmware port for the **GOOUUU ESP32-S3-CAM V1.5** (N16R8) on the V2 carrier board, built as a source patch and config overlay on top of Meta's open-source [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk).
+Muse voice gadget firmware port for the **GOOUUU ESP32-S3-CAM V1.5** (N16R8) on the V2 carrier board, based on Meta's open-source [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk) (`7e79a38`).
 
 > **Note:** The on-screen avatar and local wake word in this build have been customized to **Holo** (*"Hey Holo"*), while the underlying firmware, pairing, voice call, and AI assistant layer remain **Muse**.
 
@@ -34,7 +34,7 @@ Muse voice gadget firmware port for the **GOOUUU ESP32-S3-CAM V1.5** (N16R8) on 
 
 ## Repository Contents
 
-- [`goouuu-muse.patch`](goouuu-muse.patch) — Complete binary-safe Git patch against [Muse Gadget SDK commit `7e79a38`](https://github.com/facebookincubator/muse-gadget-sdk/tree/7e79a38c6d8a0444b112fddb7847396bccc06e96).
+- [`esp32/`](esp32/) — Full ESP-IDF firmware source tree (based on [Muse Gadget SDK `7e79a38`](https://github.com/facebookincubator/muse-gadget-sdk/tree/7e79a38c6d8a0444b112fddb7847396bccc06e96)) with GOOUUU ESP32-S3-CAM V1.5 board drivers, Holo avatar, local MultiNet5 wake word, and camera support.
 - [`sdkconfig.holo`](sdkconfig.holo) — Non-secret ESP-IDF configuration overlay (240 MHz CPU, full speaker range, MultiNet5 wake word, call greeting, diagnostics).
 - [`LICENSE`](LICENSE) — Apache-2.0 license (matching the upstream Muse Gadget SDK).
 
@@ -43,20 +43,16 @@ Muse voice gadget firmware port for the **GOOUUU ESP32-S3-CAM V1.5** (N16R8) on 
 Requires **ESP-IDF v6.0.3** with the `esp32s3` toolchain installed (`./install.sh esp32s3`).
 
 ```bash
-MUSE_REPO=/absolute/path/to/ESP32-S3-Muse
-SDK=/absolute/path/to/muse-gadget-sdk
-BUILD=/absolute/path/to/goouuu-build
-IDF=/absolute/path/to/esp-idf-v6.0.3
+git clone https://github.com/holopekochan/ESP32-S3-Muse-Holo.git
+cd ESP32-S3-Muse-Holo
 
-git clone https://github.com/facebookincubator/muse-gadget-sdk.git "$SDK"
-git -C "$SDK" checkout --detach 7e79a38c6d8a0444b112fddb7847396bccc06e96
-git -C "$SDK" apply --check "$MUSE_REPO/goouuu-muse.patch"
-git -C "$SDK" apply --binary "$MUSE_REPO/goouuu-muse.patch"
+IDF=/absolute/path/to/esp-idf-v6.0.3
+BUILD="$PWD/build"
 
 . "$IDF/export.sh"
-cd "$SDK/esp32"
+cd esp32
 idf.py -B "$BUILD" -DIDF_TARGET=esp32s3 -DSDKCONFIG="$BUILD/sdkconfig" \
-  -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;devices/sdkconfig.muse;devices/sdkconfig.muse-goouuu-s3-cam-v15;$MUSE_REPO/sdkconfig.holo" \
+  -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;devices/sdkconfig.muse;devices/sdkconfig.muse-goouuu-s3-cam-v15;../sdkconfig.holo" \
   build
 
 APP="$BUILD/muse-gadget.bin"
@@ -113,7 +109,7 @@ Package the three verified `mn5q8_en` files from the pinned ESP-SR managed compo
 ```bash
 PRIVATE=$(mktemp -d)
 chmod 700 "$PRIVATE"
-cd "$SDK/esp32"
+cd esp32
 
 python3 components/muse_wakeword/models/pack_hey_holo.py \
   managed_components/espressif__esp-sr/model/multinet_model/mn5q8_en \
@@ -142,10 +138,8 @@ Restart the board and enable **Wake word** in the physical menu.
 
 ## Running Host Unit Tests
 
-After applying the patch to `$SDK`:
-
 ```bash
-cd "$SDK/esp32"
+cd esp32
 python3 -m unittest discover -s tests -p 'test_goouuu_*.py'
 ```
 
