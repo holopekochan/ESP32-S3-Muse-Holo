@@ -66,6 +66,19 @@ sha256sum "$APP"
 
 > **Note:** Never commit built binaries containing private SDK tokens or device backups to Git. Keep them outside the repository.
 
+## Adding Your Muse SDK Token
+
+Every gadget needs a personal SDK token from [gadgets.muse.ai/settings/sdk-tokens](https://gadgets.muse.ai/settings/sdk-tokens) (Account → SDK tokens) before it can pair. You can supply it in either of two ways:
+
+1. **Over serial after flashing (recommended — keeps the built `.bin` token-free):**  
+   Connect to the CH340 UART console at `115200` baud and send:
+   ```text
+   >sdk_token=mgst_YOUR_TOKEN_HERE
+   ```
+   The board saves the token to NVS, replies `@sdk_token ok`, and restarts with it. A token stored in NVS takes precedence over any build-time token.
+2. **Embedded at build time:**  
+   Before building, run `idf.py -B "$BUILD" -DSDKCONFIG="$BUILD/sdkconfig" menuconfig` and set **ESP32 Device SDK → Muse Gadgets SDK token**, then run `idf.py build`. Keep the resulting binary private.
+
 ## Flashing
 
 ### 1. First-time installation (blank N16R8 board)
