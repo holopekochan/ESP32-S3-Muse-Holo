@@ -1,0 +1,19 @@
+# Build & ESP-IDF artifacts
+build/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+managed_components/
+
+# Flashed binaries, partition dumps, and private backups
+*.bin
+*.elf
+*.map
+*.lfs
+*.log
+
+# Python / local environments
+.venv/
+venv/
+__pycache__/
+*.pyc
