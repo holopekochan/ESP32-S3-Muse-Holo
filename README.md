@@ -4,7 +4,9 @@ Muse voice gadget firmware port for the **GOOUUU ESP32-S3-CAM V1.5** (N16R8) on 
 
 > **Note:** The on-screen avatar and local wake word in this build have been customized to **Holo** (*"Hey Holo"*), while the underlying firmware, pairing, voice call, and AI assistant layer remain **Muse**.
 
-![GOOUUU ESP32-S3-CAM V1.5 running Muse firmware with Holo avatar](docs/demo.jpg)
+<p align="center">
+  <img src="docs/demo.jpg" alt="GOOUUU ESP32-S3-CAM V1.5 running Muse firmware with Holo avatar" width="320" />
+</p>
 
 ## Hardware
 
