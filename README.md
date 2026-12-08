@@ -2,6 +2,8 @@
 
 Muse voice gadget firmware port for the **GOOUUU ESP32-S3-CAM V1.5** (N16R8) on the V2 carrier board, built as a source patch and config overlay on top of Meta's open-source [Muse Gadget SDK](https://github.com/facebookincubator/muse-gadget-sdk).
 
+![GOOUUU ESP32-S3-CAM V1.5 running Muse firmware with Holo avatar](docs/demo.jpg)
+
 ## Hardware
 
 - **Module:** GOOUUU ESP32-S3-CAM V1.5 (ESP32-S3 N16R8 — 16 MiB quad flash, 8 MiB octal PSRAM) on the V2 carrier
